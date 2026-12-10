@@ -7,7 +7,7 @@ Consumer skills for building applications with `@hulla/*`. Each skill teaches pa
 | Skill | Use it for | Compatibility |
 | --- | --- | --- |
 | [api](skills/api/SKILL.md) | Shared contracts, server implementations, typed clients, and host adapters. | `@hulla/api` 2.x; reviewed against 2.0.0. |
-| [ui](skills/ui/SKILL.md) | Installing and composing source components, shared themes, and native interactions. | Astro, React, Solid, and React Native registries; reviewed against the `@hulla/ui` 0.0.2-beta.1 workspace and `hulla` CLI 0.0.0-beta.2. |
+| [ui](skills/ui/SKILL.md) | Building and redesigning application screens with editable source components, shared themes, and accessible interactions. | Astro, React, Solid, and React Native registries; reviewed against the `@hulla/ui` 0.0.2-beta.1 workspace and `hulla` CLI 0.0.0-beta.2. |
 | [db](skills/db/SKILL.md) | Schemas, server transactions, restricted handlers, generated live clients, auth, and migrations. | Reviewed against `@hulla/db` 0.1.2; inspect matching framework bindings. |
 | [style](skills/style/SKILL.md) | Shared class pipelines, variant inference, custom merging, and native style composition. | Reviewed against `@hulla/style` 0.5.0 and `@hulla/style-native` 1.0.0. |
 | [control](skills/control/SKILL.md) | Explicit Result outcomes, exception conversion, transformations, and async payload handling. | Reviewed against `@hulla/control` 0.0.3. |
@@ -48,6 +48,8 @@ npx skills add https://github.com/hulladev/skills/tree/v0.3.0/skills/db -a codex
 ```
 
 Retain the selected skills and any installer lockfile in the consumer project. Review updates against your installed package versions before applying them; check your installer's behavior when updating a pinned source.
+
+If your app uses `@hulla/ui` source components, point agents to the `ui` skill in your project's `AGENTS.md`. This is especially useful when the components live in the consumer's source tree and there is no `@hulla/ui` entry in its dependencies.
 
 ### Updating an earlier installation
 
