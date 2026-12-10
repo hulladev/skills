@@ -47,6 +47,8 @@ Before authoring service handlers or changing retries, confirmation, or authenti
 
 ## Regenerate and evolve storage through supported commands
 
+Check the database-owning package's `package.json` for `db:generate` and `db:dev`. Use generation for builds and type checks that need bindings. Keep database startup explicit. Start the watcher in its own foreground process only when running the database-backed development stack or a check that needs it, and stop it when finished. Keep the project's ordinary `dev` and install lifecycle independent of the watcher.
+
 Read [schema changes and deployment](references/schema-and-deployment.md) when adding a field, changing a schema, provisioning a database, or selecting a deployment runtime. Generation, initialization, and migration have distinct effects; do not reset an existing database to make generated artifacts fit.
 
 ## Retrieve focused documentation

@@ -1,6 +1,6 @@
 ---
 name: ui
-description: Install and compose @hulla/ui source components in Astro, React, Solid, or React Native applications. Use when building screens with the registry, changing shared themes, or fixing component integration; not for unrelated UI work or authoring the registry generator.
+description: Design, build, redesign, or refactor frontends that use @hulla/ui, including apps with existing source-component installs. Use for screens, interactions, and themes across Astro, React, Solid, and React Native. Compose and adapt editable primitives to fit the user's design.
 license: MIT
 metadata:
   author: hulladev
@@ -11,7 +11,13 @@ metadata:
   reviewed-source: "b3a5e362352500a6f570e88a220587577d3da5f5"
 ---
 
-# Compose applications with `@hulla/ui`
+# Design and build with `@hulla/ui`
+
+## Start with the requested design
+
+Use `@hulla/ui` as editable building blocks. Start with the user's goals and design references, then decide the layout, hierarchy, visual language, and interactions that fit the application. Registry defaults give you a consistent starting point for common controls. Adapt the parts, styles, and even the installed source when the design calls for it.
+
+Reuse behavior the primitives already handle, such as labeling, focus, keyboard navigation, disabled states, and form integration. Preserve or verify that behavior when you change the structure or styling. A screen can have a distinct appearance while relying on the same accessible primitives as the rest of the app.
 
 ## Inspect the consumer first
 
@@ -31,10 +37,9 @@ Keep component source, framework helpers, and theme files from a compatible regi
 
 ## Compose from actual components
 
-- Search installed components before building an interactive control. Read the closest primitive's exports and props, then use its public parts for the behavior it already supplies.
+- Search installed components before building an interactive control. Read the closest primitive's exports, props, and parts, then choose the pieces that serve the requested interaction.
 - Use the actual installed import paths. Framework targets can have different file layouts, exports, event names, state ownership, and composition contracts.
-- Keep form semantics, labels, descriptions, focus behavior, keyboard interaction, and disabled states supplied by the real component. A custom appearance must preserve those behaviors.
-- When a suitable primitive is absent, implement the required behavior using the project's shared tokens and conventions. Do not present a local imitation as an installed registry component.
+- When a suitable primitive is absent, build the needed component using the application's shared tokens and interaction conventions.
 - Examples and previews should render the same components the application uses. When displaying source, use the actual rendering file or clearly label a smaller illustrative composition.
 
 ## Put visual changes at the right layer
@@ -42,13 +47,12 @@ Keep component source, framework helpers, and theme files from a compatible regi
 | Change | Preferred location |
 | --- | --- |
 | Columns, available width, placement, gaps | Page or composition wrapper. |
-| Emphasis, size, disabled state | Existing component props and variants. |
+| Emphasis, size, disabled state | Existing props and variants when they fit. |
 | App-wide colors, typography, radius | Shared theme tokens and entrypoint. |
-| New behavior reused by the app | A shared component or helper in the consumer. |
+| Styling specific to one screen | The composition that owns the screen. |
+| A new variant or behavior reused across screens | The consumer's shared component or helper. |
 
-Use variants before adding per-page paint overrides. A one-off background or focus override can break the component's other states. For a deliberate design-system change, update shared tokens or the consumer's shared component rather than scattering equivalent overrides across screens.
-
-For web targets, retain the installed global stylesheet and support utilities, imported through the application's shared entrypoint. Native components use style objects and theme helpers instead of the web CSS setup.
+When changing a control's appearance, check its relevant focus, hover, selected, and disabled states. For web controls that depend on shared CSS or support utilities, keep those dependencies wired into the application's styling setup. Native components use style objects and theme helpers.
 
 ## Respect platform behavior
 
