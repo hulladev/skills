@@ -12,6 +12,8 @@ Read when generating artifacts, provisioning or migrating storage, or choosing t
 
 Check existing configuration before running a database-changing command. For application migrations, use `hulla-db migrate ... --check` to inspect the supported change plan. The apply command has no confirmation prompt. Apply it only to the target authorized by the task.
 
+When asked to set up database scripts, merge `"db:generate": "hulla-db generate"` and `"db:dev": "hulla-db dev"` into `scripts` in the database-owning package's `package.json`. Preserve custom entries and use the installed version's config or entrypoint path. For managed PostgreSQL, wait for the watcher to report readiness before starting the app server. Keep the generated output and the managed `.hulla/` state out of version control.
+
 ## Stay within the migration contract
 
 The reviewed migration workflow supports a defined additive subset: appended tables/references, nullable or constant-defaulted new fields, and field reordering without changing definitions. Removing/renaming fields, changing existing representations/defaults/nullability, and changing existing indexes or uniqueness policies are outside that subset. A required new field without a default is rejected even for an empty table.
